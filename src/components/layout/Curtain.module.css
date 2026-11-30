@@ -1,0 +1,47 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.04) 0 22px, rgb(0 0 0 / 0.1) 22px 46px),
+    linear-gradient(180deg, #4b1a27, #2b0d15);
+}
+
+.left {
+  left: 0;
+  box-shadow: inset -2px 0 0 var(--gold), 18px 0 40px rgb(0 0 0 / 0.35);
+}
+
+.right {
+  right: 0;
+  box-shadow: inset 2px 0 0 var(--gold), -18px 0 40px rgb(0 0 0 / 0.35);
+}
+
+.centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+}
+
+.centre img {
+  width: clamp(110px, 16vw, 150px);
+  height: auto;
+}
+
+.word {
+  font-size: clamp(40px, 6vw, 58px);
+  line-height: 1.2;
+  color: var(--gold-light);
+}

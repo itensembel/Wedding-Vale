@@ -1,0 +1,164 @@
+.svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ringA,
+.ringB {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ringA {
+  animation: ringA 5s ease-in-out infinite;
+}
+.ringB {
+  animation: ringB 5s ease-in-out infinite;
+}
+.gem {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bob 3s ease-in-out infinite;
+}
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark 2.4s ease-in-out infinite;
+}
+
+.drum {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: thump 0.6s ease-in-out infinite;
+}
+.stickL {
+  transform-origin: 60px 100px;
+  animation: hitL 0.6s ease-in-out infinite;
+}
+.stickR {
+  transform-origin: 344px 96px;
+  animation: hitR 0.6s 0.3s ease-in-out infinite;
+}
+.waves {
+  animation: waves 0.6s ease-out infinite;
+}
+.confetti {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: confetti 2.2s linear infinite;
+}
+
+.road {
+  animation: road 0.8s linear infinite;
+}
+.car {
+  animation: rumble 0.5s ease-in-out infinite;
+}
+.wheel {
+  animation: wheel 0.8s linear infinite;
+}
+.sign {
+  transform-origin: 58px 252px;
+  animation: flap 0.7s ease-in-out infinite;
+}
+.petal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petalFall 3.6s linear infinite;
+}
+
+@keyframes ringA {
+  50% {
+    transform: translateX(-6px) rotate(-6deg);
+  }
+}
+@keyframes ringB {
+  50% {
+    transform: translateX(6px) rotate(6deg);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-8px) rotate(45deg);
+  }
+}
+@keyframes spark {
+  0%,
+  100% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+@keyframes thump {
+  50% {
+    transform: scale(1.03, 0.97);
+  }
+}
+@keyframes hitL {
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+@keyframes hitR {
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes waves {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+@keyframes confetti {
+  from {
+    transform: translateY(-30px) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(240px) rotate(540deg);
+    opacity: 0;
+  }
+}
+@keyframes road {
+  to {
+    transform: translateX(-80px);
+  }
+}
+@keyframes rumble {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes wheel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes flap {
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes petalFall {
+  from {
+    transform: translate(0, -40px) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(-60px, 200px) rotate(320deg);
+    opacity: 0;
+  }
+}

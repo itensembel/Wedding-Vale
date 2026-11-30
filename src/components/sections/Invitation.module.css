@@ -1,0 +1,219 @@
+.invitation {
+  position: relative;
+  z-index: 1;
+  height: 260vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding-top: var(--header-h);
+}
+
+.copy :global(.h-section) {
+  margin-top: 16px;
+  font-size: clamp(42px, 5vw, 76px);
+}
+
+.features {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.features li {
+  padding: 18px 0 18px 26px;
+  border-left: 1px solid var(--gold);
+}
+
+.features h3 {
+  font-size: 26px;
+}
+
+.features p {
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  padding-top: 18vh;
+  perspective: 1400px;
+}
+
+.envelope {
+  --w: min(440px, 80vw);
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 10 / 7;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 40px 50px rgb(62 21 32 / 0.35));
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #57202f, var(--wine));
+}
+
+.card {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 5%;
+  height: 92%;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  padding: 26px 20px;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--cream), var(--cream)) padding-box,
+    var(--gold-sheen) border-box;
+  border: 2px solid transparent;
+  text-align: center;
+  box-shadow: inset 0 0 0 8px var(--cream), inset 0 0 0 9px var(--line);
+  transform-origin: 50% 100%;
+}
+
+.mono {
+  width: 62px;
+  height: auto;
+}
+
+.small {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.names {
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1.2;
+  color: var(--gold-deep);
+}
+
+.rule {
+  width: 60px;
+  height: 1px;
+  margin: 10px 0;
+  background: var(--gold);
+}
+
+.tag {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--rose);
+}
+
+.pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  background:
+    linear-gradient(to top right, #4a1826 49.6%, transparent 50%) left bottom / 50.2% 100% no-repeat,
+    linear-gradient(to top left, #4a1826 49.6%, transparent 50%) right bottom / 50.2% 100% no-repeat,
+    linear-gradient(180deg, transparent 38%, #3e1520 38%);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62%;
+  z-index: 4;
+  transform-origin: 50% 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #5b2232, #451824);
+  backface-visibility: visible;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3e2b0, #c9a04f 55%, #8d6a2b);
+  color: var(--wine);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35), inset 0 0 0 4px rgb(255 255 255 / 0.2);
+}
+
+@media (max-width: 900px) {
+  .invitation {
+    height: 240vh;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .copy :global(.h-section) {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+  .features {
+    margin-top: 18px;
+  }
+  .features li {
+    padding: 8px 0 8px 18px;
+  }
+  .features h3 {
+    font-size: 21px;
+  }
+  .features p {
+    display: none;
+  }
+  .stage {
+    padding-top: 13vh;
+  }
+  .envelope {
+    --w: min(300px, 76vw);
+  }
+  .card {
+    padding: 16px 12px;
+    gap: 3px;
+  }
+  .mono {
+    width: 44px;
+  }
+  .small {
+    font-size: 9px;
+  }
+  .names {
+    font-size: 30px;
+  }
+  .rule {
+    margin: 4px 0;
+  }
+  .tag {
+    font-size: 15px;
+  }
+}
