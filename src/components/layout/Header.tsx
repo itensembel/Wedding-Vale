@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { nav, site } from "@/lib/site";
+import { nav, navHref, site } from "@/lib/site";
 import { whatsappLink, phoneLink } from "@/lib/whatsapp";
 import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import styles from "./Header.module.css";
 
-export function Header() {
+export function Header({ onHome = true }: { onHome?: boolean }) {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -42,7 +42,11 @@ export function Header() {
         data-open={open}
       >
         <div className={`${styles.bar} wrap`}>
-          <a href="#top" className={styles.brand} aria-label={`${site.name}, back to top`}>
+          <a
+            href={onHome ? "#top" : "/"}
+            className={styles.brand}
+            aria-label={onHome ? `${site.name}, back to top` : `${site.name} home`}
+          >
             <Image src="/brand/logo-gold.webp" alt="" width={46} height={48} priority />
             <span className={styles.wordmark}>
               Wedding<span>Vale</span>
@@ -51,7 +55,7 @@ export function Header() {
 
           <nav className={styles.nav} aria-label="Main">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} className="link-draw">
+              <a key={item.href} href={navHref(item.href, onHome)} className="link-draw">
                 {item.label}
               </a>
             ))}
@@ -87,7 +91,7 @@ export function Header() {
           {nav.map((item, i) => (
             <a
               key={item.href}
-              href={item.href}
+              href={navHref(item.href, onHome)}
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
               style={{ transitionDelay: open ? `${0.12 + i * 0.05}s` : "0s" }}

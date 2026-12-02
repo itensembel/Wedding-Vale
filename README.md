@@ -11,7 +11,14 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 ```
 
-Deploy on Vercel with the default Next.js preset; no environment variables are needed.
+Deploy on Vercel with the default Next.js preset.
+
+### Environment variables (Vercel → Settings → Environment Variables)
+
+| Key | Value |
+| --- | --- |
+| `BLOG_API_URL` | `https://admin.weddingvale.in` (this is also the default if unset) |
+| `REVALIDATE_SECRET` | same random string as on the admin project, so new posts show instantly |
 
 ## Structure
 
@@ -37,6 +44,14 @@ A single fixed canvas renders instanced rose petals. Every petal stores a target
 formations (vale, rain, garlands, seven orbits, bokeh, heart). Each section declares the formation
 it wants with `data-formation`, and the shader morphs between them as you scroll. Ritual panels
 also tint the petals (`scene.ritual`), and `data-tone` on a section changes the page colour.
+
+## Blog
+
+`/blog` and `/blog/<slug>` show posts written in the admin portal
+([Wedding-Vale-admin](https://github.com/itensembel/Wedding-Vale-admin)). Posts and images are stored on
+Cloudinary; this site reads them from `BLOG_API_URL/api/public/posts`, caches them for 60 seconds,
+and refreshes at once when the admin calls `POST /api/revalidate`. Cover images are always shown whole
+(`object-fit: contain`, Cloudinary `c_limit`), never cropped or zoomed.
 
 ## Content
 

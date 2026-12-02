@@ -16,7 +16,13 @@ export const nav = [
   { href: "#destinations", label: "Destinations" },
   { href: "#gallery", label: "Gallery" },
   { href: "#packages", label: "Packages" },
+  { href: "/blog", label: "Blog" },
 ] as const;
+
+/** Section links are "#id" on the home page and "/#id" on every other page. */
+export function navHref(href: string, onHome: boolean): string {
+  return href.startsWith("#") && !onHome ? `/${href}` : href;
+}
 
 export const ceremonies = [
   "Roka",
