@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
-import { site } from "@/lib/site";
+import { launchEvent, site } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -54,7 +54,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${vibes.variable} ${jost.variable}`}>
+    <html
+      lang="en-IN"
+      className={`${cormorant.variable} ${vibes.variable} ${jost.variable}`}
+      data-launch-banner={launchEvent.show ? "" : undefined}
+    >
       <body>{children}</body>
     </html>
   );

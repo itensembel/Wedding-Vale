@@ -22,7 +22,9 @@
 
   --wrap: min(1240px, 100% - 2 * var(--gutter));
   --gutter: clamp(20px, 5vw, 64px);
-  --header-h: 76px;
+  /* Height of the launch strip above the header; 0 when it is switched off. */
+  --banner-h: 0px;
+  --header-h: calc(76px + var(--banner-h));
   --radius-s: 10px;
   --radius-m: 18px;
   --radius-l: 28px;
@@ -329,9 +331,13 @@ h3 {
   will-change: transform;
 }
 
+html[data-launch-banner] {
+  --banner-h: 40px;
+}
+
 @media (max-width: 900px) {
   :root {
-    --header-h: 64px;
+    --header-h: calc(64px + var(--banner-h));
   }
   body {
     font-size: 16px;
