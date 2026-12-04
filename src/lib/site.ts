@@ -9,6 +9,19 @@ export const site = {
   greeting: "Namaste WeddingVale! I'd love to plan my wedding with you.",
 } as const;
 
+/**
+ * The brand-launch strip at the top of every page. Set `show` to false to remove it.
+ * `startsAt` is in Indian time; once it passes, the strip says the launch is live.
+ */
+export const launchEvent = {
+  show: true,
+  startsAt: "2026-12-06T12:00:00+05:30",
+  dateLabel: "6 December 2026",
+  shortDateLabel: "6 Dec",
+  timeLabel: "12 PM",
+  url: "https://wedding-vale-brand-launch.vercel.app/?preview=8f05881957b6",
+} as const;
+
 export const nav = [
   { href: "#rituals", label: "Rituals" },
   { href: "#pheras", label: "Seven Pheras" },

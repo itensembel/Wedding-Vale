@@ -5,6 +5,7 @@ import Image from "next/image";
 import { nav, navHref, site } from "@/lib/site";
 import { whatsappLink, phoneLink } from "@/lib/whatsapp";
 import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { LaunchStrip } from "./LaunchStrip";
 import styles from "./Header.module.css";
 
 export function Header({ onHome = true }: { onHome?: boolean }) {
@@ -41,6 +42,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
         data-scrolled={scrolled}
         data-open={open}
       >
+        <LaunchStrip />
         <div className={`${styles.bar} wrap`}>
           <a
             href={onHome ? "#top" : "/"}
