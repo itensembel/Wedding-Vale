@@ -206,8 +206,8 @@ export const gallery = [
 
 export const packages = [
   {
-    id: "intimate",
-    title: "Intimate",
+    id: "classic",
+    title: "Classic",
     guests: "Up to 100 guests",
     text: "Close family and friends, every ritual done beautifully at a gentler scale.",
     points: ["Roka to reception", "Décor, food & photography", "One planner throughout"],
