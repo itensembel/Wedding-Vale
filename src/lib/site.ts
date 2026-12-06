@@ -125,7 +125,7 @@ export const rituals: readonly Ritual[] = [
     id: "vidaai",
     title: "Vidaai",
     time: "The farewell",
-    line: "The softest goodbye of the week, with petals at the door and a flower-dressed car waiting to take her home.",
+    line: "The softest goodbye of the week, with petals at the door and a flower-dressed car waiting to take her to her new home.",
     tags: ["Petal shower", "Car decoration", "Family send-off"],
     art: "car",
     palette: 6,
@@ -143,7 +143,7 @@ export const rituals: readonly Ritual[] = [
 
 export const vows = [
   "We will nourish each other, every single day.",
-  "We will grow strong together, in body and in mind.",
+  "We will grow strong together, in health and in spirit.",
   "We will share what we earn and what we dream.",
   "We will honour each other's families as our own.",
   "We will raise our children with patience and love.",
