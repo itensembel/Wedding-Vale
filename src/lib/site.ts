@@ -14,7 +14,7 @@ export const site = {
  * `startsAt` is in Indian time; once it passes, the strip says the launch is live.
  */
 export const launchEvent = {
-  show: true,
+  show: false,
   startsAt: "2026-12-06T12:00:00+05:30",
   dateLabel: "6 December 2026",
   shortDateLabel: "6 Dec",
