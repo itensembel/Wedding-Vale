@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { nav, navHref, site } from "@/lib/site";
-import { whatsappLink, phoneLink } from "@/lib/whatsapp";
-import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { phones, whatsappLink } from "@/lib/whatsapp";
+import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { BrandLogo } from "@/components/festive/BrandLogo";
 import { LaunchStrip } from "./LaunchStrip";
 import styles from "./Header.module.css";
 
@@ -49,7 +50,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
             className={styles.brand}
             aria-label={onHome ? `${site.name}, back to top` : `${site.name} home`}
           >
-            <Image src="/brand/logo-gold.webp" alt="" width={46} height={48} priority />
+            <BrandLogo width={46} height={48} priority />
             <span className={styles.wordmark}>
               Wedding<span>Vale</span>
             </span>
@@ -71,7 +72,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
               </span>
               <span className={styles.roller}>
                 <span>Chat on WhatsApp</span>
-                <span>{site.phoneDisplay}</span>
+                <span>{site.whatsappDisplay}</span>
               </span>
             </a>
             <button
@@ -107,9 +108,16 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
           <a className="btn btn--gold" href={whatsappLink()} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
             <WhatsAppIcon /> Chat on WhatsApp
           </a>
-          <a className={styles.menuPhone} href={phoneLink} tabIndex={open ? 0 : -1}>
-            <PhoneIcon width={18} /> {site.phoneDisplay} <ArrowIcon width={18} />
-          </a>
+          <div className={styles.menuPhones}>
+            {phones.map((p) => (
+              <a key={p.href} className={styles.menuPhone} href={p.href} tabIndex={open ? 0 : -1}>
+                <PhoneIcon width={18} /> {p.display}
+              </a>
+            ))}
+          </div>
+          <div className={styles.menuSocial}>
+            <SocialLinks tabIndex={open ? 0 : -1} />
+          </div>
         </div>
       </div>
     </>

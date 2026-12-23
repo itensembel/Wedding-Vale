@@ -4,10 +4,25 @@ export const site = {
   description:
     "WeddingVale plans complete Indian weddings: roka to reception, décor, invitations, food, photography, music and destination weddings, all handled by one caring team.",
   url: "https://weddingvale.vercel.app",
-  phoneDisplay: "+91 98111 14797",
-  phoneE164: "919811114797",
+  /** The official number, for calls. */
+  phoneDisplay: "+91 98104 56558",
+  phoneE164: "919810456558",
+  /** The number behind every WhatsApp button; also shown as the second contact number. */
+  whatsappDisplay: "+91 98111 14797",
+  whatsappE164: "919811114797",
   greeting: "Namaste WeddingVale! I'd love to plan my wedding with you.",
 } as const;
+
+export type SocialId = "instagram" | "facebook" | "linkedin";
+
+export const socials: readonly { id: SocialId; label: string; href: string }[] = [
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/weddingvaledelhi/" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/weddingvaledelhi/" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/wedding-vale-72b848453/" },
+];
+
+/** Santa cap on the logo, and falling snow and stars in place of the petals. Set `show` to false after the season. */
+export const christmas = { show: true as boolean };
 
 /**
  * The brand-launch strip at the top of every page. Set `show` to false to remove it.

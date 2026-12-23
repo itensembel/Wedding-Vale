@@ -257,6 +257,18 @@
   gap: 16px;
 }
 
+.menuPhones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 24px;
+}
+
+.menuSocial {
+  display: flex;
+  justify-content: center;
+}
+
 .menuPhone {
   display: flex;
   align-items: center;

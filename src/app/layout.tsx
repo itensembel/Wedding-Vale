@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
-import { launchEvent, site } from "@/lib/site";
+import { Snowfall } from "@/components/festive/Snowfall";
+import { christmas, launchEvent, site } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -59,7 +60,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${cormorant.variable} ${vibes.variable} ${jost.variable}`}
       data-launch-banner={launchEvent.show ? "" : undefined}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        {christmas.show && <Snowfall />}
+      </body>
     </html>
   );
 }

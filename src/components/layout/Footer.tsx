@@ -1,6 +1,7 @@
-import Image from "next/image";
+import { BrandLogo } from "@/components/festive/BrandLogo";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { nav, navHref, site } from "@/lib/site";
-import { phoneLink, whatsappLink } from "@/lib/whatsapp";
+import { phones, whatsappLink } from "@/lib/whatsapp";
 import styles from "./Footer.module.css";
 
 export function Footer({ onHome = true }: { onHome?: boolean }) {
@@ -9,8 +10,9 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
       <div className="wrap">
         <div className={styles.top}>
           <div className={styles.brand}>
-            <Image src="/brand/logo-gold.webp" alt="WeddingVale monogram" width={96} height={101} />
+            <BrandLogo alt="WeddingVale monogram" width={96} height={101} />
             <p className="script">{site.tagline}</p>
+            <SocialLinks />
           </div>
           <nav aria-label="Footer" className={styles.col}>
             <h3>Explore</h3>
@@ -25,9 +27,11 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-draw">
               WhatsApp
             </a>
-            <a href={phoneLink} className="link-draw">
-              {site.phoneDisplay}
-            </a>
+            {phones.map((p) => (
+              <a key={p.href} href={p.href} className="link-draw">
+                {p.display}
+              </a>
+            ))}
             <a href={navHref("#contact", onHome)} className="link-draw">
               Plan your wedding
             </a>

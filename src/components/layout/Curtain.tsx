@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { gsap } from "@/lib/gsap";
+import { BrandLogo } from "@/components/festive/BrandLogo";
 import styles from "./Curtain.module.css";
 
 declare global {
@@ -65,7 +65,7 @@ export function Curtain() {
       <div className={`${styles.panel} ${styles.left}`} data-left />
       <div className={`${styles.panel} ${styles.right}`} data-right />
       <div className={styles.centre} data-centre>
-        <Image src="/brand/logo-gold.webp" alt="" width={150} height={158} priority data-logo />
+        <BrandLogo width={150} height={158} priority />
         <p className={`${styles.word} script`} data-word>
           WeddingVale
         </p>
