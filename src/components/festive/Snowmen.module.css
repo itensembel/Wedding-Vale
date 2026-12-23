@@ -1,0 +1,25 @@
+/*
+ * Placed to follow the rings in three/Rings.tsx, which sit at 70% across on desktop and at 50%
+ * across, 27% down on phones. Same layer as the 3D canvas and earlier in the page, so behind it.
+ */
+.scene {
+  position: absolute;
+  z-index: 0;
+  top: 72vh;
+  top: 72svh;
+  left: min(70% + 35vh, 100% - 17vh);
+  width: 40vh;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -92%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .scene {
+    top: 36vh;
+    top: 36svh;
+    left: min(50% + 9vh + 13vw, 100% - 17vw);
+    width: min(38vw, 24vh);
+  }
+}

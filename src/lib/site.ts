@@ -21,7 +21,7 @@ export const socials: readonly { id: SocialId; label: string; href: string }[] =
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/wedding-vale-72b848453/" },
 ];
 
-/** Santa cap on the logo, and falling snow and stars in place of the petals. Set `show` to false after the season. */
+/** Santa cap on the logo, two snowmen, and falling snow and stars in place of the petals. Set `show` to false after the season. */
 export const christmas = { show: true as boolean };
 
 /**

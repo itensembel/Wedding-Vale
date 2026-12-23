@@ -1,4 +1,5 @@
 import { Experience } from "@/components/providers/Experience";
+import { Snowmen } from "@/components/festive/Snowmen";
 import { Curtain } from "@/components/layout/Curtain";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -14,7 +15,7 @@ import { Gallery } from "@/components/sections/Gallery";
 import { Packages } from "@/components/sections/Packages";
 import { Journey } from "@/components/sections/Journey";
 import { Contact } from "@/components/sections/Contact";
-import { site, socials } from "@/lib/site";
+import { christmas, site, socials } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -35,6 +36,8 @@ export default function Home() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
+      {/* Before the 3D world, so the snowmen stand behind the rings. */}
+      {christmas.show && <Snowmen />}
       <Experience />
       <Curtain />
       <Header />
