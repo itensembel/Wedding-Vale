@@ -14,7 +14,7 @@ import { Gallery } from "@/components/sections/Gallery";
 import { Packages } from "@/components/sections/Packages";
 import { Journey } from "@/components/sections/Journey";
 import { Contact } from "@/components/sections/Contact";
-import { site } from "@/lib/site";
+import { site, socials } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -23,6 +23,7 @@ const jsonLd = {
   description: site.description,
   slogan: site.tagline,
   telephone: site.phoneDisplay,
+  sameAs: socials.map((s) => s.href),
   url: site.url,
   image: `${site.url}/images/stage-florals.webp`,
   areaServed: "IN",

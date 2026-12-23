@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { guestOptions, site } from "@/lib/site";
-import { phoneLink, whatsappLink } from "@/lib/whatsapp";
+import { guestOptions } from "@/lib/site";
+import { phones, whatsappLink } from "@/lib/whatsapp";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import styles from "./Contact.module.css";
 
 const functions = ["Roka", "Haldi", "Mehendi", "Sangeet", "Pheras", "Reception"];
@@ -112,12 +113,17 @@ export function Contact() {
 
         <aside className={styles.aside}>
           <p className={`script ${styles.love}`}>Every love story starts with a hello.</p>
-          <a className={styles.phone} href={phoneLink}>
-            <PhoneIcon /> {site.phoneDisplay}
-          </a>
+          <div>
+            {phones.map((p) => (
+              <a key={p.href} className={styles.phone} href={p.href}>
+                <PhoneIcon /> {p.display}
+              </a>
+            ))}
+          </div>
           <a className={`btn btn--ghost ${styles.quick}`} href={whatsappLink()} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon /> Just say hello
           </a>
+          <SocialLinks />
         </aside>
       </div>
     </section>
