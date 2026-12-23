@@ -72,7 +72,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
               </span>
               <span className={styles.roller}>
                 <span>Chat on WhatsApp</span>
-                <span>{site.whatsappDisplay}</span>
+                <span>{site.phoneDisplay}</span>
               </span>
             </a>
             <button

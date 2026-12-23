@@ -4,12 +4,12 @@ export const site = {
   description:
     "WeddingVale plans complete Indian weddings: roka to reception, décor, invitations, food, photography, music and destination weddings, all handled by one caring team.",
   url: "https://weddingvale.vercel.app",
-  /** The official number, for calls. */
+  /** The official number, for calls and every WhatsApp button. */
   phoneDisplay: "+91 98104 56558",
   phoneE164: "919810456558",
-  /** The number behind every WhatsApp button; also shown as the second contact number. */
-  whatsappDisplay: "+91 98111 14797",
-  whatsappE164: "919811114797",
+  /** The second number to call. */
+  altPhoneDisplay: "+91 98111 14797",
+  altPhoneE164: "919811114797",
   greeting: "Namaste WeddingVale! I'd love to plan my wedding with you.",
 } as const;
 
