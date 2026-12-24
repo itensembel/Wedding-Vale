@@ -51,7 +51,7 @@ export function Hero() {
       <div className={`${styles.inner} wrap`}>
         <div className={styles.copy} data-copy>
           <p className="eyebrow" data-fade>
-            Luxury wedding planners · India &amp; destinations
+            Luxury wedding planners · Delhi NCR &amp; India
           </p>
           <h1 id="hero-title" className={styles.title}>
             <span className="mask" data-line>

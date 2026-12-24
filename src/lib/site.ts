@@ -2,8 +2,8 @@ export const site = {
   name: "WeddingVale",
   tagline: "Your Dream Wedding, Beautifully Planned",
   description:
-    "WeddingVale plans complete Indian weddings: roka to reception, décor, invitations, food, photography, music and destination weddings, all handled by one caring team.",
-  url: "https://weddingvale.vercel.app",
+    "Wedding planners in Delhi NCR and across India. Venue, décor, food, photography, sangeet and destination weddings, all handled by one caring team.",
+  url: "https://weddingvale.in",
   /** The official number, for calls and every WhatsApp button. */
   phoneDisplay: "+91 98104 56558",
   phoneE164: "919810456558",

@@ -1,0 +1,24 @@
+.title {
+  font-size: clamp(46px, 6.4vw, 92px);
+}
+
+.title em {
+  font-weight: 400;
+  color: var(--gold-deep);
+}
+
+.lede {
+  margin-top: 20px;
+}
+
+.panel {
+  margin-top: clamp(48px, 8vh, 88px);
+  background: var(--wine);
+}
+
+/* The phone numbers sit beside the form on desktop; here they must show on phones too. */
+@media (max-width: 900px) {
+  .panel aside {
+    display: grid;
+  }
+}

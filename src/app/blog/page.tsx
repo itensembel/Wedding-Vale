@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import { getPosts } from "@/lib/blog";
-import { site } from "@/lib/site";
+import { abs, breadcrumbs, graph, organization, pageMeta, publisher, website } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PostCard } from "@/components/blog/PostCard";
 import styles from "@/components/blog/Blog.module.css";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: `Blog | ${site.name}`,
-  description: "Wedding ideas, real celebrations, décor and planning advice from the WeddingVale team.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: `Blog | ${site.name}`,
-    description: "Wedding ideas, real celebrations, décor and planning advice from the WeddingVale team.",
-    url: "/blog",
-    type: "website",
-  },
-};
+const title = "Wedding Planning Blog: Ideas, Décor & Budget | WeddingVale";
+const description =
+  "Wedding planning tips for Delhi families: venues, haldi and mehndi décor, sangeet, photography, budgets and destination weddings, from the WeddingVale team.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/blog" });
 
 export default async function BlogPage() {
   const posts = await getPosts();
@@ -58,6 +53,22 @@ export default async function BlogPage() {
           </>
         )}
       </section>
+      <JsonLd
+        data={graph(
+          organization,
+          website,
+          {
+            "@type": "Blog",
+            "@id": `${abs("/blog")}#blog`,
+            url: abs("/blog"),
+            name: title,
+            description,
+            publisher,
+            blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: abs(`/blog/${p.slug}`), datePublished: p.publishedAt })),
+          },
+          breadcrumbs([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }]),
+        )}
+      />
     </>
   );
 }

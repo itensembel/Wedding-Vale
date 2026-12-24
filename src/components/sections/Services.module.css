@@ -88,6 +88,13 @@
   line-height: 1.1;
 }
 
+/* The whole tile opens the service page. */
+.tile h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .tile p {
   margin-top: 10px;
   font-size: 15px;

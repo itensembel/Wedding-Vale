@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
 import { Snowfall } from "@/components/festive/Snowfall";
 import { christmas, launchEvent, site } from "@/lib/site";
+import { LeadTracking } from "@/components/analytics/LeadTracking";
+import { TagManagerBody, TagManagerHead } from "@/components/analytics/TagManager";
+import { ogImage } from "@/lib/seo";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -28,14 +31,16 @@ const jost = Jost({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} | Luxury Wedding Planners in India`,
+  title: "Wedding Planners in Delhi NCR & Destination | WeddingVale",
+  applicationName: site.name,
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   description: site.description,
   openGraph: {
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
     url: site.url,
     siteName: site.name,
-    images: [{ url: "/images/stage-florals.webp", width: 1800, height: 845, alt: "WeddingVale floral stage" }],
+    images: [ogImage],
     locale: "en_IN",
     type: "website",
   },
@@ -43,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
-    images: ["/images/stage-florals.webp"],
+    images: [ogImage.url],
   },
 };
 
@@ -60,8 +65,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${cormorant.variable} ${vibes.variable} ${jost.variable}`}
       data-launch-banner={launchEvent.show ? "" : undefined}
     >
+      <head>
+        <TagManagerHead />
+      </head>
       <body>
+        <TagManagerBody />
         {children}
+        <LeadTracking />
         {christmas.show && <Snowfall />}
       </body>
     </html>

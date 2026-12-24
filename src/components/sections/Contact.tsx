@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { guestOptions } from "@/lib/site";
 import { phones, whatsappLink } from "@/lib/whatsapp";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { track } from "@/components/analytics/LeadTracking";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import styles from "./Contact.module.css";
 
@@ -41,6 +42,7 @@ export function Contact() {
     ].filter(Boolean);
 
     window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer");
+    track("generate_lead", { method: "whatsapp_form" });
     setSent(true);
   };
 

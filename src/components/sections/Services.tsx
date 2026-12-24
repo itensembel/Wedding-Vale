@@ -1,3 +1,4 @@
+import { serviceTileLinks } from "@/content/pages";
 import { services } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { ServiceGlyph, WhatsAppIcon } from "@/components/ui/icons";
@@ -27,7 +28,9 @@ export function Services() {
                 <ServiceGlyph name={s.icon} />
               </span>
               <span className={styles.no}>{String(i + 1).padStart(2, "0")}</span>
-              <h3>{s.title}</h3>
+              <h3>
+                <a href={serviceTileLinks[s.icon]}>{s.title}</a>
+              </h3>
               <p>{s.text}</p>
             </li>
           ))}

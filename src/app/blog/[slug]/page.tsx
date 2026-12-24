@@ -5,6 +5,10 @@ import { cldImage, cldSrcSet, formatDate, getPost, getPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { ArrowIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { LinkCards } from "@/components/seo/LinkCards";
+import { getContentPage } from "@/content/pages";
+import { abs, breadcrumbs, graph, organization, publisher, website } from "@/lib/seo";
 import { PostCard } from "@/components/blog/PostCard";
 import styles from "@/components/blog/Blog.module.css";
 
@@ -23,7 +27,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!post) return { title: `Post not found | ${site.name}` };
   const image = cldImage(post.cover.url, 1200);
   return {
-    title: `${post.title} | ${site.name}`,
+    // Long headlines stand alone; search results cut titles at about 60 characters.
+    title: post.title.length > 46 ? post.title : `${post.title} | ${site.name}`,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -37,6 +42,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     },
     twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [image] },
   };
+}
+
+/** Matches a post's title to the pages it should lead to, most specific first. */
+const TOPICS: readonly [RegExp, string][] = [
+  [/haldi|mehndi|mehendi/i, "services/haldi-mehndi-decoration"],
+  [/sangeet/i, "services/sangeet-dj-choreography"],
+  [/photograph/i, "services/wedding-photography"],
+  [/destination/i, "destination-weddings"],
+  [/venue|places|banquet/i, "services/wedding-venue-booking"],
+  [/budget|small wedding/i, "packages"],
+  [/decor|décor|decoration|furniture|colours/i, "services/wedding-decoration"],
+];
+
+function relatedServices(post: { title: string }) {
+  const paths = TOPICS.filter(([re]) => re.test(post.title)).map(([, path]) => path);
+  return [...new Set([...paths, "services", "wedding-planner-delhi-ncr", "packages"])].slice(0, 3).flatMap((p) => getContentPage(p) ?? []);
 }
 
 /** Links to other sites open in a new tab; the blog never renders raw HTML. */
@@ -62,18 +83,30 @@ export default async function BlogPostPage({ params }: Params) {
 
   const more = (await getPosts()).filter((p) => p.slug !== post.slug).slice(0, 3);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    image: cldImage(post.cover.url, 1200),
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
-    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
-  };
+  const url = abs(`/blog/${post.slug}`);
+  const services = relatedServices(post);
+  const jsonLd = graph(
+    organization,
+    website,
+    {
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: post.title,
+      description: post.excerpt,
+      image: cldImage(post.cover.url, 1200),
+      datePublished: post.publishedAt,
+      dateModified: post.updatedAt,
+      inLanguage: "en-IN",
+      author: publisher,
+      publisher,
+      mainEntityOfPage: url,
+    },
+    breadcrumbs([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ]),
+  );
 
   return (
     <>
@@ -115,6 +148,13 @@ export default async function BlogPostPage({ params }: Params) {
         </aside>
       </article>
 
+      <section className={`${styles.more} wrap`} aria-labelledby="services-title">
+        <h2 id="services-title" className={styles.moreTitle}>
+          How we can <em>help</em>
+        </h2>
+        <LinkCards items={services.map((p) => ({ path: p.path, name: p.name, text: p.description }))} />
+      </section>
+
       {more.length > 0 && (
         <section className={`${styles.more} wrap`} aria-labelledby="more-title">
           <h2 id="more-title" className={styles.moreTitle}>
@@ -128,7 +168,7 @@ export default async function BlogPostPage({ params }: Params) {
         </section>
       )}
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }} />
+      <JsonLd data={jsonLd} />
     </>
   );
 }

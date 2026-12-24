@@ -1,8 +1,17 @@
 import { BrandLogo } from "@/components/festive/BrandLogo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { contentPages } from "@/content/pages";
 import { nav, navHref, site } from "@/lib/site";
 import { phones, whatsappLink } from "@/lib/whatsapp";
 import styles from "./Footer.module.css";
+
+const servicesNav = contentPages.filter((p) => p.path.startsWith("services/"));
+const companyNav = [
+  ...["services", "wedding-planner-delhi-ncr", "destination-weddings", "destination-weddings/palace", "destination-weddings/beach", "destination-weddings/hill-station", "packages", "about", "faq"].flatMap(
+    (path) => contentPages.find((p) => p.path === path) ?? [],
+  ),
+  { path: "contact", name: "Contact" },
+];
 
 export function Footer({ onHome = true }: { onHome?: boolean }) {
   return (
@@ -36,6 +45,29 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
               Plan your wedding
             </a>
           </div>
+        </div>
+
+        <div className={styles.directory}>
+          <nav aria-label="Wedding services">
+            <h3>Wedding services</h3>
+            <ul>
+              {servicesNav.map((p) => (
+                <li key={p.path}>
+                  <a href={`/${p.path}`}>{p.name}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Plan with us">
+            <h3>Plan with us</h3>
+            <ul>
+              {companyNav.map((p) => (
+                <li key={p.path}>
+                  <a href={`/${p.path}`}>{p.name}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <p className={styles.word} aria-hidden="true">

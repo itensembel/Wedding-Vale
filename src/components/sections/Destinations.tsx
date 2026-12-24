@@ -67,6 +67,12 @@ export function Destinations() {
             </a>
           ))}
         </div>
+
+        <p className={styles.guides}>
+          Read our guides:{" "}
+          <a href="/destination-weddings">destination weddings in India</a>, <a href="/destination-weddings/palace">palace weddings</a>,{" "}
+          <a href="/destination-weddings/beach">beach weddings</a> and <a href="/destination-weddings/hill-station">hill station weddings</a>.
+        </p>
       </div>
     </section>
   );
