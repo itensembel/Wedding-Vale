@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "./Snowfall.module.css";
+import styles from "./Confetti.module.css";
 
-type Kind = "dot" | "flake" | "star";
+type Kind = "slip" | "glint" | "star";
 
 type Piece = {
   kind: Kind;
+  colour: number;
   x: number;
   y: number;
   size: number;
@@ -16,93 +17,79 @@ type Piece = {
   phase: number;
   angle: number;
   spin: number;
+  flip: number;
+  flipRate: number;
   alpha: number;
 };
 
-const SPRITE = 64;
-
 /** Repeated to choose what each falling piece is. */
-const MIX: readonly Kind[] = ["star", "flake", "dot", "star", "flake"];
+const MIX: readonly Kind[] = ["slip", "glint", "slip", "star", "slip", "glint"];
 
-/** Snow is white on the wine sections and a soft icy blue on the cream ones, where white would vanish. */
-const COLOURS = {
-  dark: { snow: "#ffffff", star: "#f3d98e" },
-  light: { snow: "#86a5c6", star: "#c8942f" },
+/** Foil colours as [front, back]: brighter on the wine sections, deeper on the cream ones so they stay visible. */
+const FOIL = {
+  dark: [["#f3d98e", "#b98d3c"], ["#fff1cc", "#d9b566"], ["#e9a3b4", "#a9566b"]],
+  light: [["#d3a344", "#9a7432"], ["#e6c679", "#bf9447"], ["#d58a9c", "#b05c73"]],
 } as const;
+
+type Tone = keyof typeof FOIL;
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-function drawSprite(kind: Kind, colour: string): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = SPRITE;
-  const c = canvas.getContext("2d");
-  if (!c) return canvas;
-  c.translate(SPRITE / 2, SPRITE / 2);
-  c.fillStyle = c.strokeStyle = colour;
-  c.lineCap = c.lineJoin = "round";
-
-  if (kind === "dot") {
-    c.shadowColor = colour;
-    c.shadowBlur = 8;
-    c.beginPath();
-    c.arc(0, 0, 20, 0, Math.PI * 2);
-    c.fill();
-  } else if (kind === "flake") {
-    c.lineWidth = 3.5;
-    for (let i = 0; i < 6; i++) {
-      c.beginPath();
-      c.moveTo(0, 0);
-      c.lineTo(0, -28);
-      c.moveTo(-7, -25);
-      c.lineTo(0, -18);
-      c.lineTo(7, -25);
-      c.moveTo(-6, -15);
-      c.lineTo(0, -9);
-      c.lineTo(6, -15);
-      c.stroke();
-      c.rotate(Math.PI / 3);
-    }
-  } else {
-    c.shadowColor = colour;
-    c.shadowBlur = 6;
-    c.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const r = i % 2 ? 11 : 25;
-      const a = (i * Math.PI) / 5 - Math.PI / 2;
-      c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-    }
-    c.closePath();
-    c.fill();
-  }
-  return canvas;
-}
-
-function drawSprites(tone: keyof typeof COLOURS): Record<Kind, HTMLCanvasElement> {
-  const { snow, star } = COLOURS[tone];
-  return { dot: drawSprite("dot", snow), flake: drawSprite("flake", snow), star: drawSprite("star", star) };
-}
-
 function makePiece(index: number, width: number, height: number): Piece {
   const kind = MIX[index % MIX.length];
-  const size = kind === "dot" ? rand(4, 8) : kind === "star" ? rand(10, 19) : rand(11, 22);
   return {
     kind,
-    size,
+    // Mostly gold, with a little rose from the logo's flowers.
+    colour: index % 7 === 0 ? 2 : index % 2,
+    size: kind === "slip" ? rand(7, 12) : kind === "star" ? rand(6, 10) : rand(1.4, 2.6),
     x: rand(0, width),
     // Some already in view near the top, the rest waiting above to drift in.
-    y: rand(-height * 0.6, height * 0.4),
-    speed: rand(20, 34) + size * 0.7,
-    sway: rand(8, 26),
-    swayRate: rand(0.25, 0.7),
+    y: rand(-height * 0.7, height * 0.4),
+    speed: rand(24, 46),
+    sway: rand(10, 30),
+    swayRate: rand(0.3, 0.8),
     phase: rand(0, Math.PI * 2),
     angle: rand(0, Math.PI * 2),
-    spin: rand(-0.4, 0.4),
-    alpha: rand(0.55, 0.95),
+    spin: rand(-0.6, 0.6),
+    flip: rand(0, Math.PI * 2),
+    flipRate: rand(1.2, 2.8),
+    alpha: rand(0.6, 0.95),
   };
 }
 
-/** Snowflakes and gold stars drifting slowly down over the page. */
-export function Snowfall() {
+/** Draws one piece around (0, 0). */
+function drawPiece(c: CanvasRenderingContext2D, p: Piece, tone: Tone, time: number, alpha: number) {
+  const [front, back] = FOIL[tone][p.colour];
+  const turn = Math.cos(p.flip);
+  c.fillStyle = turn > 0 ? front : back;
+  c.globalAlpha = alpha;
+
+  if (p.kind === "slip") {
+    // Turning over as it falls, so the foil catches the light.
+    c.scale(1, Math.max(0.12, Math.abs(turn)));
+    c.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+  } else if (p.kind === "glint") {
+    c.globalAlpha = alpha * (0.45 + 0.55 * Math.abs(Math.sin(time * p.flipRate + p.phase)));
+    c.beginPath();
+    c.arc(0, 0, p.size, 0, Math.PI * 2);
+    c.fill();
+  } else {
+    // A four-point sparkle, like the one on the logo.
+    const r = p.size;
+    const waist = r * 0.16;
+    c.fillStyle = front;
+    c.beginPath();
+    c.moveTo(0, -r);
+    c.quadraticCurveTo(waist, -waist, r, 0);
+    c.quadraticCurveTo(waist, waist, 0, r);
+    c.quadraticCurveTo(-waist, waist, -r, 0);
+    c.quadraticCurveTo(-waist, -waist, 0, -r);
+    c.fill();
+  }
+}
+
+/** Gold foil confetti drifting slowly down over the page. */
+export function Confetti() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -111,7 +98,6 @@ export function Snowfall() {
     if (!canvas || !c) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sprites = { dark: drawSprites("dark"), light: drawSprites("light") };
     let pieces: Piece[] = [];
     let width = 0;
     let height = 0;
@@ -131,7 +117,7 @@ export function Snowfall() {
       if (width) for (const p of pieces) p.x *= nextWidth / width;
       width = nextWidth;
       height = nextHeight;
-      const count = Math.round(Math.min(150, Math.max(54, width / 9.5)));
+      const count = Math.round(Math.min(110, Math.max(38, width / 13)));
       pieces = pieces.slice(0, count);
       while (pieces.length < count) pieces.push(makePiece(pieces.length, width, height));
     };
@@ -148,21 +134,21 @@ export function Snowfall() {
       for (const p of pieces) {
         p.y += p.speed * dt;
         p.angle += p.spin * dt;
+        p.flip += p.flipRate * dt;
         if (p.y > height + p.size) {
           p.y = -p.size;
           p.x = rand(0, width);
         }
         if (p.y < -p.size) continue;
 
-        c.save();
-        c.translate(p.x + Math.sin(time * p.swayRate + p.phase) * p.sway, p.y);
-        c.rotate(p.angle);
         for (const [tone, weight] of [["light", 1 - darkness], ["dark", darkness]] as const) {
           if (weight < 0.02) continue;
-          c.globalAlpha = p.alpha * weight;
-          c.drawImage(sprites[tone][p.kind], -p.size / 2, -p.size / 2, p.size, p.size);
+          c.save();
+          c.translate(p.x + Math.sin(time * p.swayRate + p.phase) * p.sway, p.y);
+          if (p.kind === "slip") c.rotate(p.angle);
+          drawPiece(c, p, tone, time, p.alpha * weight);
+          c.restore();
         }
-        c.restore();
       }
       frame = requestAnimationFrame(tick);
     };
@@ -187,5 +173,5 @@ export function Snowfall() {
     };
   }, []);
 
-  return <canvas ref={ref} className={styles.snow} aria-hidden="true" />;
+  return <canvas ref={ref} className={styles.confetti} aria-hidden="true" />;
 }

@@ -1,0 +1,53 @@
+/* Centred under the rings, which three/Rings.tsx places at 70% across on desktop and 50% across, 27% down on phones. */
+.greeting {
+  position: absolute;
+  top: 68vh;
+  top: 68svh;
+  left: 71%;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.wish {
+  font-size: clamp(34px, 6.4vh, 60px);
+  line-height: 1.2;
+  color: var(--rose);
+}
+
+.year {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: -0.06em;
+  padding-inline: 0.06em;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 14vh, 128px);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  background: linear-gradient(105deg, #8a6326 0%, #c59a46 30%, #9c7431 55%, #d4ad5d 75%, #8a6326 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 900px) {
+  .greeting {
+    top: 35vh;
+    top: 35svh;
+    left: 50%;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .wish {
+    font-size: clamp(27px, 8vw, 44px);
+  }
+  .year {
+    font-size: clamp(32px, 9.4vw, 52px);
+  }
+}

@@ -57,6 +57,12 @@
   color: var(--cream);
 }
 
+.wish {
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--gold-light);
+}
+
 .directory {
   display: grid;
   grid-template-columns: 1fr 1fr;

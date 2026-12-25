@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { BrandLogo } from "@/components/festive/BrandLogo";
+import { newYear } from "@/lib/site";
 import styles from "./Curtain.module.css";
 
 declare global {
@@ -69,6 +70,11 @@ export function Curtain() {
         <p className={`${styles.word} script`} data-word>
           WeddingVale
         </p>
+        {newYear.show && (
+          <p className={styles.wish} data-word>
+            Happy New Year {newYear.year}
+          </p>
+        )}
       </div>
     </div>
   );

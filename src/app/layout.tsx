@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
-import { Snowfall } from "@/components/festive/Snowfall";
-import { christmas, launchEvent, site } from "@/lib/site";
+import { Confetti } from "@/components/festive/Confetti";
+import { launchEvent, newYear, site } from "@/lib/site";
 import { LeadTracking } from "@/components/analytics/LeadTracking";
 import { TagManagerBody, TagManagerHead } from "@/components/analytics/TagManager";
 import { ogImage } from "@/lib/seo";
@@ -72,7 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <TagManagerBody />
         {children}
         <LeadTracking />
-        {christmas.show && <Snowfall />}
+        {newYear.show && <Confetti />}
       </body>
     </html>
   );

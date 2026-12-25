@@ -1,0 +1,11 @@
+/* Same layer as the 3D canvas and earlier in the page, so the fireworks open behind the rings. */
+.sky {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}

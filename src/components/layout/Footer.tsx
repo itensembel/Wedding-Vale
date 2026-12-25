@@ -1,7 +1,7 @@
 import { BrandLogo } from "@/components/festive/BrandLogo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { contentPages } from "@/content/pages";
-import { nav, navHref, site } from "@/lib/site";
+import { nav, navHref, newYear, site } from "@/lib/site";
 import { phones, whatsappLink } from "@/lib/whatsapp";
 import styles from "./Footer.module.css";
 
@@ -76,6 +76,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
 
         <div className={styles.bottom}>
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          {newYear.show && <p className={`script ${styles.wish}`}>Happy New Year {newYear.year}</p>}
           <a href="#top" className="link-draw">
             Back to top ↑
           </a>

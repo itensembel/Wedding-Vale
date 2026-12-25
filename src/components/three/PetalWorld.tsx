@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { scene } from "@/lib/scene";
-import { christmas } from "@/lib/site";
+import { newYear } from "@/lib/site";
 import { Petals } from "./Petals";
 import { Rings } from "./Rings";
 import styles from "./PetalWorld.module.css";
@@ -61,8 +61,8 @@ export default function PetalWorld() {
         fallback={null}
       >
         <Rings mobile={budget.mobile} />
-        {/* The petals sit out the Christmas theme, so they do not mix with the snow and stars. */}
-        {!christmas.show && <Petals count={budget.count} mobile={budget.mobile} />}
+        {/* The petals sit out the New Year theme, so they do not mix with the confetti. */}
+        {!newYear.show && <Petals count={budget.count} mobile={budget.mobile} />}
       </Canvas>
     </div>
   );

@@ -45,3 +45,10 @@
   line-height: 1.2;
   color: var(--gold-light);
 }
+
+.wish {
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgb(251 245 239 / 0.8);
+}

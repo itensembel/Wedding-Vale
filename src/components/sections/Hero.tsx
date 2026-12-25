@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef } from "react";
-import { ceremonies } from "@/lib/site";
+import { ceremonies, newYear } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { scene } from "@/lib/scene";
 import { gsap, ScrollTrigger, useGsap } from "@/lib/gsap";
 import { ArrowIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { NewYearGreeting } from "@/components/festive/NewYearGreeting";
 import styles from "./Hero.module.css";
 
 export function Hero() {
@@ -77,6 +78,8 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      {newYear.show && <NewYearGreeting />}
 
       <div className={styles.cue} data-fade aria-hidden="true">
         <span>Scroll</span>

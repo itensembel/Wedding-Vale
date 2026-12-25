@@ -21,8 +21,11 @@ export const socials: readonly { id: SocialId; label: string; href: string }[] =
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/wedding-vale-72b848453/" },
 ];
 
-/** Santa cap on the logo, two snowmen, and falling snow and stars in place of the petals. Set `show` to false after the season. */
-export const christmas = { show: true as boolean };
+/**
+ * Fireworks and a gold greeting in the hero, foil confetti in place of the petals, and a sparkle on the logo.
+ * Set `show` to false after the season.
+ */
+export const newYear = { show: true as boolean, year: 2027 };
 
 /**
  * The brand-launch strip at the top of every page. Set `show` to false to remove it.

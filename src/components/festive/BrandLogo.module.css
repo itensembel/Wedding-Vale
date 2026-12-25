@@ -6,15 +6,27 @@
 }
 
 /* Sized from the logo, so it fits the header, footer and curtain alike. */
-.cap {
+.sparkle {
   position: absolute;
-  left: -12%;
-  top: -27%;
-  width: 74%;
+  right: -14%;
+  top: -12%;
+  width: 48%;
   height: auto;
   max-width: none;
   overflow: visible;
-  transform: rotate(-16deg);
-  filter: drop-shadow(0 1px 1.5px rgb(62 21 32 / 0.35));
   pointer-events: none;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.8) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    animation: none;
+  }
 }

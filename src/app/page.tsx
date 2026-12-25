@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Experience } from "@/components/providers/Experience";
-import { Snowmen } from "@/components/festive/Snowmen";
+import { Fireworks } from "@/components/festive/Fireworks";
 import { Curtain } from "@/components/layout/Curtain";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -20,7 +20,7 @@ import { Faq } from "@/components/sections/Faq";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { homeFaqs } from "@/content/pages";
 import { abs, faqSchema, graph, organization, pageMeta, website } from "@/lib/seo";
-import { christmas, site } from "@/lib/site";
+import { newYear, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Wedding Planners in Delhi NCR & Destination | WeddingVale",
@@ -50,8 +50,8 @@ export default function Home() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      {/* Before the 3D world, so the snowmen stand behind the rings. */}
-      {christmas.show && <Snowmen />}
+      {/* Before the 3D world, so the fireworks open behind the rings. */}
+      {newYear.show && <Fireworks />}
       <Experience />
       <Curtain />
       <Header />
