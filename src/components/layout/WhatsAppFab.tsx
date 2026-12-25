@@ -13,11 +13,31 @@ export function WhatsAppFab() {
 
   useEffect(() => {
     if (sessionStorage.getItem("wv-bubble") === "1") return;
-    const show = window.setTimeout(() => setBubble(true), 9000);
-    const hide = window.setTimeout(() => setBubble(false), 19000);
+    let hide = 0;
+    let observer: IntersectionObserver | undefined;
+    const open = () => {
+      setBubble(true);
+      hide = window.setTimeout(() => setBubble(false), 10000);
+    };
+    const show = window.setTimeout(() => {
+      const greeting = document.querySelector("[data-greeting]");
+      if (!greeting) return open();
+      // On wide screens the message would cover the New Year greeting, so it waits until that has scrolled up.
+      let opened = false;
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) return setBubble(false);
+          if (!opened) open();
+          opened = true;
+        },
+        { rootMargin: "-45% 0px 0px 0px" },
+      );
+      observer.observe(greeting);
+    }, 9000);
     return () => {
       window.clearTimeout(show);
       window.clearTimeout(hide);
+      observer?.disconnect();
     };
   }, []);
 
